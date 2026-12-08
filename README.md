@@ -1,6 +1,7 @@
 # EXP-3-B-Automatic-street-light-systems-using-LDR-sensor
 
 ## Aim: 
+To design and simulate an automatic street light system using Arduino and LDR sensor that controls lights based on ambient light levels.
 
 ## Hardware / Software Tools required:
 
@@ -11,6 +12,8 @@
 	Photoresistor
   
 ## Circuit Diagram:
+<img width="1178" height="569" alt="image" src="https://github.com/user-attachments/assets/00c940fa-e758-430b-8466-7e44b6ddc71e" />
+
 
 
 ## Theory :
@@ -65,11 +68,43 @@ o	The middle point (between LDR and resistor) connects to the Arduino analog inp
 •	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 
 ## Code:
+```
+const int LEDPin = 9;      // LED connected to pin 9
+const int LDRPin = A0;     // LDR connected to analog pin A0
+int LDRStatus = 0;         // To store LDR reading
+
+void setup() {
+  Serial.begin(9600);      
+  pinMode(LEDPin, OUTPUT); 
+  pinMode(LDRPin, INPUT);  
+}
+
+void loop() {
+  LDRStatus = analogRead(LDRPin);   // Read LDR value
+  
+  if (LDRStatus <= 500) {           // Threshold same as first code
+    digitalWrite(LEDPin, HIGH);     // Turn LED ON
+    Serial.print("Current Light Intensity Value is - ");
+    Serial.println(LDRStatus);
+    Serial.println("Time to shine, it's dark!");
+  } else {
+    digitalWrite(LEDPin, LOW);      // Turn LED OFF
+    Serial.print("Current Light Intensity Value is - ");
+    Serial.println(LDRStatus);
+    Serial.println("No need for light, it's bright out!");
+  }
+
+  delay(1000);  // Avoid spamming serial monitor
+}
+```
 
 
 
 ## Output:
+<img width="1171" height="556" alt="image" src="https://github.com/user-attachments/assets/07f37c07-9cd0-4dfb-936f-2a16c7e6e56f" />
+
  
 
 
 ## Result:
+The system successfully controlled street lights based on ambient light intensity using the LDR sensor.
